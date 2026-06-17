@@ -1,45 +1,35 @@
 import { useNavigate, useLocation } from 'react-router-dom'
+import { useIsMobile } from '../hooks/useIsMobile.js'
 
 const BLUE = "#1A17DE"
+const BORDER = "#E2E8F0"
+const MUTED = "#64748B"
 
 export default function Nav({ demoLabel }) {
   const navigate = useNavigate()
   const location = useLocation()
+  const isMobile = useIsMobile()
   const isHome = location.pathname === "/"
 
   return (
     <div style={{
       display: "flex", alignItems: "center", justifyContent: "space-between",
-      marginBottom: 32, paddingBottom: 20,
-      borderBottom: "1px solid #E2E8F0"
+      marginBottom: 28, paddingBottom: 18, borderBottom: `1px solid ${BORDER}`
     }}>
-      <div
-        onClick={() => navigate("/")}
-        style={{ cursor: "pointer", display: "flex", alignItems: "center", gap: 10 }}
-      >
-        <div style={{
-          width: 32, height: 32, background: BLUE, borderRadius: 8,
-          display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: 11, fontWeight: 800, color: "#fff", letterSpacing: "0.04em"
-        }}>AQ</div>
-        <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: "-0.01em" }}>AVATAQ</span>
+      <div onClick={() => navigate("/")} style={{ cursor: "pointer", display: "flex", alignItems: "center" }}>
+        <img src="/logo.png" alt="AVATAQ" style={{ height: isMobile ? 22 : 28, width: "auto", display: "block" }} />
       </div>
-
       {!isHome && (
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {demoLabel && (
-            <span style={{ fontSize: 12, color: "#94A3B8", fontWeight: 500 }}>{demoLabel}</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          {!isMobile && demoLabel && (
+            <span style={{ fontSize: 11, color: MUTED, fontWeight: 500 }}>{demoLabel}</span>
           )}
-          <button
-            onClick={() => navigate("/")}
-            style={{
-              background: "transparent", border: "1.5px solid #E2E8F0",
-              borderRadius: 8, padding: "6px 14px", fontSize: 13,
-              fontWeight: 600, cursor: "pointer", color: "#64748B",
-              transition: "all 0.2s ease"
-            }}
-          >
-            ← All demos
+          <button onClick={() => navigate("/")} style={{
+            background: "transparent", border: `1.5px solid ${BORDER}`, borderRadius: 8,
+            padding: isMobile ? "6px 10px" : "6px 14px", fontSize: 12, fontWeight: 600,
+            cursor: "pointer", color: MUTED, transition: "all 0.2s ease", whiteSpace: "nowrap"
+          }}>
+            {isMobile ? "←" : "← All demos"}
           </button>
         </div>
       )}
